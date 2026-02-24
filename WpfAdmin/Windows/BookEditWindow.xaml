@@ -1,0 +1,141 @@
+﻿<Window x:Class="WpfAdmin.Windows.BookEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Book Details" 
+        Height="550" Width="450"
+        Background="#1E1E1E" 
+        Foreground="#F2E7DD"
+        WindowStartupLocation="CenterScreen" 
+        WindowStyle="None" 
+        AllowsTransparency="True">
+
+    <Border BorderBrush="#C89B7B" BorderThickness="1" CornerRadius="16">
+        <Grid Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="BOOK MANAGEMENT" 
+                       FontSize="22" 
+                       FontWeight="Bold" 
+                       Foreground="#D4AF37" 
+                       Margin="0,0,0,20"/>
+
+            <StackPanel Grid.Row="1">
+                <TextBlock Text="Book Title" Margin="0,8,0,4" Foreground="#C89B7B" FontSize="14"/>
+                <TextBox x:Name="txtTitle" 
+                         Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" 
+                         Background="#2A2A2A" 
+                         Foreground="White" 
+                         BorderThickness="0" 
+                         Padding="10" 
+                         Margin="0,0,0,15"/>
+
+                <Grid Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <TextBlock Text="Writer" Margin="0,0,0,4" Foreground="#C89B7B"/>
+                        <ComboBox x:Name="cbWriter"  
+                                  SelectedValuePath="ID"
+                                  SelectedValue="{Binding Writer.ID}"
+                                  DisplayMemberPath="Name" 
+                                  Background="#2A2A2A" 
+                                  Height="35"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <TextBlock Text="Genre" Margin="0,0,0,4" Foreground="#C89B7B"/>
+                        <ComboBox x:Name="cbGenre" 
+                                  Padding="5,0"
+                                  SelectedValuePath="ID"
+                                  SelectedValue="{Binding Genre.ID}" 
+                                  DisplayMemberPath="Name" 
+                                  Background="#2A2A2A" 
+                                  Height="35"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,5,0,5">
+                    <TextBlock Text="Description" 
+                               Foreground="#C89B7B" 
+                               VerticalAlignment="Center" 
+                               FontSize="14"/>
+
+                    <Button x:Name="btnAI"
+                            Content="✨ Generate AI" 
+                            HorizontalAlignment="Right" 
+                            Padding="10,4" 
+                            Background="#3D3D3D" 
+                            Foreground="#D4AF37"
+                            BorderBrush="#D4AF37"
+                            FontSize="11"
+                            Cursor="Hand"
+                            Click="GenerateAI_Click">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+
+                <TextBox x:Name="txtDesc" 
+                         Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" 
+                         Background="#2A2A2A" 
+                         Foreground="White" 
+                         BorderThickness="0" 
+                         Padding="10" 
+                         Height="140"
+                         AcceptsReturn="True" 
+                         TextWrapping="Wrap" 
+                         VerticalScrollBarVisibility="Auto"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Margin="0,15,0,0">
+
+                <TextBlock x:Name="lblError" 
+                           Text="Error message goes here" 
+                           Foreground="#FF6B6B" 
+                           FontSize="12" 
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,10" 
+                           HorizontalAlignment="Left" 
+                           Visibility="Collapsed" 
+                           TextWrapping="Wrap"/>
+
+                <Grid>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Cancel" 
+                                Width="90" 
+                                Height="35"
+                                Margin="0,0,12,0" 
+                                Background="Transparent" 
+                                Foreground="#F2E7DD" 
+                                BorderBrush="#555"
+                                Click="Cancel_Click"/>
+
+                        <Button Content="Save Changes" 
+                                Width="120" 
+                                Height="35"
+                                Background="#D4AF37" 
+                                FontWeight="Bold" 
+                                Foreground="#1E1E1E" 
+                                Click="Save_Click">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="4"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

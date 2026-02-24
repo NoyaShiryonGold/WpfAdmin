@@ -1,0 +1,191 @@
+﻿<Window x:Class="WpfAdmin.Windows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Noya - Administrator"
+        Width="1280" Height="720"
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource App.Brush.Background}"
+        FontFamily="Segoe UI"
+        TextElement.Foreground="{StaticResource App.Brush.Text.Primary}">
+    <Window.Resources>
+
+        <!-- Local layout colors (no MaterialDesign) -->
+        <SolidColorBrush x:Key="SidebarBg" Color="#1E1E1E"/>
+        <SolidColorBrush x:Key="SidebarBgHover" Color="#2A2A2A"/>
+        <SolidColorBrush x:Key="SidebarText" Color="#F2E7DD"/>
+        <SolidColorBrush x:Key="SidebarDivider" Color="#4A4A4A"/>
+
+        <!-- Header -->
+        <Style x:Key="HeaderTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="34"/>
+            <Setter Property="FontWeight" Value="Black"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="{StaticResource App.Brush.Text.Primary}"/>
+        </Style>
+
+        <!-- Navigation button -->
+        <Style x:Key="NavButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource SidebarText}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="18,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{StaticResource SidebarBgHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Icon -->
+        <Style x:Key="NavIcon" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Width" Value="28"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="{StaticResource SidebarText}"/>
+        </Style>
+
+        <!-- Nav text -->
+        <Style x:Key="NavText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="{StaticResource SidebarText}"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="90"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- TOP HEADER -->
+        <Border Grid.Row="0"
+                Background="{StaticResource App.Brush.Button.Primary.Fill}">
+            <Grid Margin="26,0">
+                <TextBlock Text="NOYA - ADMINISTRATOR"
+                           Style="{StaticResource HeaderTitle}"/>
+            </Grid>
+        </Border>
+
+        <!-- BODY -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT SIDEBAR -->
+            <Border Grid.Column="0" Background="{StaticResource SidebarBg}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="24"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="26"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Menu -->
+                    <Button Grid.Row="1"
+                            Style="{StaticResource NavButtonStyle}"
+                            Click="Dashboard_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <!-- Dashboard icon -->
+                            <TextBlock Style="{StaticResource NavIcon}" Text="&#xE80F;"/>
+                            <TextBlock Style="{StaticResource NavText}" Text="DASHBOARD"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Grid.Row="2"
+                            Style="{StaticResource NavButtonStyle}"
+                            Click="Books_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <!-- Books icon -->
+                            <TextBlock Style="{StaticResource NavIcon}" Text="&#xE8F1;"/>
+                            <TextBlock Style="{StaticResource NavText}" Text="BOOKS"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Grid.Row="3"
+                            Style="{StaticResource NavButtonStyle}"
+                            Click="Users_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <!-- Users icon -->
+                            <TextBlock Style="{StaticResource NavIcon}" Text="&#xE716;"/>
+                            <TextBlock Style="{StaticResource NavText}" Text="USERS"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Grid.Row="4"
+                            Style="{StaticResource NavButtonStyle}"
+                            Click="Data_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <!-- Data icon -->
+                            <TextBlock Style="{StaticResource NavIcon}" Text="&#xE76C;"/>
+                            <TextBlock Style="{StaticResource NavText}" Text="DATA"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Divider -->
+                    <Border Grid.Row="5"
+                            VerticalAlignment="Bottom"
+                            Margin="24,0,24,18"
+                            Height="1"
+                            Background="{StaticResource SidebarDivider}"/>
+
+                    <!-- Logout -->
+                    <Button Grid.Row="6"
+                            Style="{StaticResource NavButtonStyle}"
+                            Click="Logout_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <!-- Logout icon -->
+                            <TextBlock Style="{StaticResource NavIcon}" Text="&#xE8AC;"/>
+                            <TextBlock Style="{StaticResource NavText}" Text="LOG OUT"/>
+                        </StackPanel>
+                    </Button>
+
+                </Grid>
+            </Border>
+
+            <!-- MAIN CONTENT AREA -->
+            <Border Grid.Column="1">
+                <Border.Background>
+                    <ImageBrush ImageSource="/Assets/backMain.png" 
+                            Stretch="UniformToFill" 
+                            TileMode="None"/>
+                    </Border.Background>
+                <Grid x:Name="GridMain" Margin="20">
+                    <!-- Placeholder -->
+                </Grid>
+            </Border>
+
+        </Grid>
+    </Grid>
+</Window>

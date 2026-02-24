@@ -1,0 +1,610 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="AdminService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:8733/Design_Time_Addresses/WcfService/AdminService/?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:8733/Design_Time_Addresses/WcfService/AdminService/?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:8733/Design_Time_Addresses/WcfService/AdminService/?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Model" />
+      <xsd:import schemaLocation="http://localhost:8733/Design_Time_Addresses/WcfService/AdminService/?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IAdminService_AddUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddUser" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_AddUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_UpdateUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUser" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_UpdateUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_DeleteUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteUser" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_DeleteUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetUsers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsers" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetUsers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_IsUsernameAvaible_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsUsernameAvaible" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_IsUsernameAvaible_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsUsernameAvaibleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_Login_InputMessage">
+    <wsdl:part name="parameters" element="tns:Login" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_Login_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_AddBook_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddBook" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_AddBook_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddBookResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_UpdateBook_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateBook" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_UpdateBook_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateBookResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_DeleteBook_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteBook" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_DeleteBook_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteBookResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetBooks_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBooks" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetBooks_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBooksResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetBooksByWriter_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBooksByWriter" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetBooksByWriter_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBooksByWriterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetBooksByGenre_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBooksByGenre" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetBooksByGenre_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBooksByGenreResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetBooksByRate_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBooksByRate" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetBooksByRate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBooksByRateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetBooksWishList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBooksWishList" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetBooksWishList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBooksWishListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetBooksFinished_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBooksFinished" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetBooksFinished_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBooksFinishedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetAI_Description_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAI_Description" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetAI_Description_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAI_DescriptionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetAI_MainCharacters_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAI_MainCharacters" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetAI_MainCharacters_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAI_MainCharactersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetBooksByWriterFromAI_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBooksByWriterFromAI" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetBooksByWriterFromAI_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBooksByWriterFromAIResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_AddWriter_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddWriter" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_AddWriter_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddWriterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_UpdateWriter_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateWriter" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_UpdateWriter_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateWriterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_DeleteWriter_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteWriter" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_DeleteWriter_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteWriterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetWriters_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetWriters" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetWriters_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetWritersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_AddGenre_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddGenre" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_AddGenre_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddGenreResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_UpdateGenre_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateGenre" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_UpdateGenre_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateGenreResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_DeleteGenre_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteGenre" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_DeleteGenre_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteGenreResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetGenres_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetGenres" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetGenres_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetGenresResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_AddReading_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddReading" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_AddReading_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddReadingResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_UpdateReading_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateReading" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_UpdateReading_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateReadingResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_DeleteReading_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteReading" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_DeleteReading_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteReadingResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetReadingByBook_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetReadingByBook" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetReadingByBook_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetReadingByBookResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetReadingListByUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetReadingListByUser" />
+  </wsdl:message>
+  <wsdl:message name="IAdminService_GetReadingListByUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetReadingListByUserResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IAdminService">
+    <wsdl:operation name="AddUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/AddUser" message="tns:IAdminService_AddUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/AddUserResponse" message="tns:IAdminService_AddUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/UpdateUser" message="tns:IAdminService_UpdateUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/UpdateUserResponse" message="tns:IAdminService_UpdateUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/DeleteUser" message="tns:IAdminService_DeleteUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/DeleteUserResponse" message="tns:IAdminService_DeleteUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsers">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/GetUsers" message="tns:IAdminService_GetUsers_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/GetUsersResponse" message="tns:IAdminService_GetUsers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IsUsernameAvaible">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/IsUsernameAvaible" message="tns:IAdminService_IsUsernameAvaible_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/IsUsernameAvaibleResponse" message="tns:IAdminService_IsUsernameAvaible_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/Login" message="tns:IAdminService_Login_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/LoginResponse" message="tns:IAdminService_Login_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddBook">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/AddBook" message="tns:IAdminService_AddBook_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/AddBookResponse" message="tns:IAdminService_AddBook_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateBook">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/UpdateBook" message="tns:IAdminService_UpdateBook_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/UpdateBookResponse" message="tns:IAdminService_UpdateBook_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteBook">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/DeleteBook" message="tns:IAdminService_DeleteBook_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/DeleteBookResponse" message="tns:IAdminService_DeleteBook_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBooks">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/GetBooks" message="tns:IAdminService_GetBooks_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/GetBooksResponse" message="tns:IAdminService_GetBooks_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBooksByWriter">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/GetBooksByWriter" message="tns:IAdminService_GetBooksByWriter_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/GetBooksByWriterResponse" message="tns:IAdminService_GetBooksByWriter_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBooksByGenre">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/GetBooksByGenre" message="tns:IAdminService_GetBooksByGenre_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/GetBooksByGenreResponse" message="tns:IAdminService_GetBooksByGenre_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBooksByRate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/GetBooksByRate" message="tns:IAdminService_GetBooksByRate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/GetBooksByRateResponse" message="tns:IAdminService_GetBooksByRate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBooksWishList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/GetBooksWishList" message="tns:IAdminService_GetBooksWishList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/GetBooksWishListResponse" message="tns:IAdminService_GetBooksWishList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBooksFinished">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/GetBooksFinished" message="tns:IAdminService_GetBooksFinished_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/GetBooksFinishedResponse" message="tns:IAdminService_GetBooksFinished_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAI_Description">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/GetAI_Description" message="tns:IAdminService_GetAI_Description_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/GetAI_DescriptionResponse" message="tns:IAdminService_GetAI_Description_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAI_MainCharacters">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/GetAI_MainCharacters" message="tns:IAdminService_GetAI_MainCharacters_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/GetAI_MainCharactersResponse" message="tns:IAdminService_GetAI_MainCharacters_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBooksByWriterFromAI">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/GetBooksByWriterFromAI" message="tns:IAdminService_GetBooksByWriterFromAI_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/GetBooksByWriterFromAIResponse" message="tns:IAdminService_GetBooksByWriterFromAI_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddWriter">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/AddWriter" message="tns:IAdminService_AddWriter_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/AddWriterResponse" message="tns:IAdminService_AddWriter_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateWriter">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/UpdateWriter" message="tns:IAdminService_UpdateWriter_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/UpdateWriterResponse" message="tns:IAdminService_UpdateWriter_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteWriter">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/DeleteWriter" message="tns:IAdminService_DeleteWriter_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/DeleteWriterResponse" message="tns:IAdminService_DeleteWriter_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWriters">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/GetWriters" message="tns:IAdminService_GetWriters_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/GetWritersResponse" message="tns:IAdminService_GetWriters_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddGenre">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/AddGenre" message="tns:IAdminService_AddGenre_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/AddGenreResponse" message="tns:IAdminService_AddGenre_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateGenre">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/UpdateGenre" message="tns:IAdminService_UpdateGenre_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/UpdateGenreResponse" message="tns:IAdminService_UpdateGenre_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteGenre">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/DeleteGenre" message="tns:IAdminService_DeleteGenre_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/DeleteGenreResponse" message="tns:IAdminService_DeleteGenre_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGenres">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/GetGenres" message="tns:IAdminService_GetGenres_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/GetGenresResponse" message="tns:IAdminService_GetGenres_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddReading">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/AddReading" message="tns:IAdminService_AddReading_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/AddReadingResponse" message="tns:IAdminService_AddReading_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateReading">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/UpdateReading" message="tns:IAdminService_UpdateReading_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/UpdateReadingResponse" message="tns:IAdminService_UpdateReading_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteReading">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/DeleteReading" message="tns:IAdminService_DeleteReading_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/DeleteReadingResponse" message="tns:IAdminService_DeleteReading_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetReadingByBook">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/GetReadingByBook" message="tns:IAdminService_GetReadingByBook_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/GetReadingByBookResponse" message="tns:IAdminService_GetReadingByBook_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetReadingListByUser">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAdminService/GetReadingListByUser" message="tns:IAdminService_GetReadingListByUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAdminService/GetReadingListByUserResponse" message="tns:IAdminService_GetReadingListByUser_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IAdminService" type="tns:IAdminService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="AddUser">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/AddUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUser">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/UpdateUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteUser">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/DeleteUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsers">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/GetUsers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsUsernameAvaible">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/IsUsernameAvaible" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/Login" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddBook">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/AddBook" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateBook">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/UpdateBook" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteBook">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/DeleteBook" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBooks">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/GetBooks" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBooksByWriter">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/GetBooksByWriter" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBooksByGenre">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/GetBooksByGenre" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBooksByRate">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/GetBooksByRate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBooksWishList">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/GetBooksWishList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBooksFinished">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/GetBooksFinished" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAI_Description">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/GetAI_Description" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAI_MainCharacters">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/GetAI_MainCharacters" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBooksByWriterFromAI">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/GetBooksByWriterFromAI" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddWriter">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/AddWriter" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateWriter">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/UpdateWriter" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteWriter">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/DeleteWriter" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWriters">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/GetWriters" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddGenre">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/AddGenre" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateGenre">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/UpdateGenre" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteGenre">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/DeleteGenre" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGenres">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/GetGenres" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddReading">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/AddReading" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateReading">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/UpdateReading" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteReading">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/DeleteReading" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetReadingByBook">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/GetReadingByBook" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetReadingListByUser">
+      <soap:operation soapAction="http://tempuri.org/IAdminService/GetReadingListByUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AdminService">
+    <wsdl:port name="BasicHttpBinding_IAdminService" binding="tns:BasicHttpBinding_IAdminService">
+      <soap:address location="http://localhost:8733/Design_Time_Addresses/WcfService/AdminService/" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,105 @@
+﻿<Window x:Class="WpfAdmin.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Login"
+        Width="1280" Height="720"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource App.Brush.Background}"
+        TextElement.Foreground="{StaticResource App.Brush.Text.Primary}"
+        FontFamily="Segoe UI">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT: Image panel -->
+        <Border Grid.Column="0"
+                Background="{StaticResource App.Brush.PanelLeft}">
+            <Image Source="/Assets/bookshelf.png"
+                   Stretch="Uniform"
+                   SnapsToDevicePixels="True"/>
+        </Border>
+
+        <!-- RIGHT: Login form -->
+        <Grid Grid.Column="1" Margin="70,0,70,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="1"
+                        VerticalAlignment="Center"
+                        Width="520">
+
+                <!-- Title -->
+                <TextBlock Text="Welcome Back!"
+                           FontFamily="Segoe Script"
+                           FontSize="44"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           Margin="0,0,0,36"
+                           Foreground="{StaticResource App.Brush.Text.Primary}"/>
+
+                <!-- Username -->
+                <TextBox x:Name="TextBoxUsername" 
+                         Width="420"
+                         Height="46"
+                         Padding="14,10"
+                         FontSize="20"
+                         Background="{StaticResource App.Brush.Input.Fill}"
+                         Foreground="{StaticResource App.Brush.Input.Text}"
+                         BorderThickness="0"
+                         Margin="0,20"
+                         materialDesign:HintAssist.Hint="User name"
+                         materialDesign:HintAssist.Foreground="{StaticResource App.Brush.Input.Hint}"
+                         materialDesign:TextFieldAssist.UnderlineBrush="Transparent"
+                         materialDesign:TextFieldAssist.DecorationVisibility="Collapsed"/>
+
+                <!-- Password -->
+
+                <PasswordBox x:Name="PasswordBox" 
+                             Width="420"
+                             Height="46"
+                             Padding="14,10"
+                             FontSize="20"
+                             Margin="0,20"
+                             Background="{StaticResource App.Brush.Input.Fill}"
+                             Foreground="{StaticResource App.Brush.Input.Text}"
+                             BorderThickness="0"
+                             materialDesign:HintAssist.Hint="Password"
+                             materialDesign:HintAssist.Foreground="{StaticResource App.Brush.Input.Hint}"
+                             materialDesign:TextFieldAssist.UnderlineBrush="Transparent"
+                             materialDesign:TextFieldAssist.DecorationVisibility="Collapsed"/>
+
+                <!-- Spacer -->
+                <Border Height="34" Background="Transparent"/>
+
+                <!-- Login button -->
+                <Button Content="LOGIN"
+                        Width="360"
+                        Height="54"
+                        FontSize="16"
+                        Padding="18,12"
+                        Cursor="Hand"
+                        Background="{StaticResource App.Brush.Button.Primary.Fill}"
+                        Foreground="{StaticResource App.Brush.Button.Primary.Text}"
+                        BorderThickness="0"
+                        HorizontalAlignment="Center"
+                        materialDesign:ButtonAssist.CornerRadius="6" 
+                        Click="Login_Button_Click"/>
+
+                <!-- Title -->
+                <TextBlock x:Name="TextBlockError" 
+                           FontSize="20"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           Margin="0,35,0,0"
+                           Foreground="{StaticResource App.Brush.Text.Primary}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
